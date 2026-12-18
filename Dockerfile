@@ -19,6 +19,7 @@ RUN chmod +x gradlew
 RUN ./gradlew dependencies --no-daemon || true
 
 COPY src src
+COPY --from=frontend-builder /frontend/dist/ src/main/resources/static/
 COPY frontend frontend
 RUN ./gradlew build -x test --no-daemon
 
